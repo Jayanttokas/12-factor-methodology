@@ -1,0 +1,100 @@
+the twelve factor that needs to be considered before developing the application 
+
+I. Codebase
+One codebase tracked in revision control, many deploys
+II. Dependencies
+Explicitly declare and isolate dependencies
+III. Config
+Store config in the environment
+IV. Backing services
+Treat backing services as attached resources
+V. Build, release, run
+Strictly separate build and run stages
+VI. Processes
+Execute the app as one or more stateless processes
+VII. Port binding
+Export services via port binding
+VIII. Concurrency
+Scale out via the process model
+IX. Disposability
+Maximize robustness with fast startup and graceful shutdown
+X. Dev/prod parity
+Keep development, staging, and production as similar as possible
+XI. Logs
+Treat logs as event streams
+XII. Admin processes
+Run admin/management tasks as one-off processes
+
+---------------------------------------------
+
+1. Codebase – One repo per app
+Rule: One codebase tracked in version control (e.g., Git), many deploys (staging, production…).
+
+Example:
+You have a pizza recipe (Git repo). You make it in Delhi (staging) and Dubai (production) kitchens — same recipe, different kitchens.
+
+2. Dependencies – Explicitly declare them
+Rule: Don’t assume the machine has libraries installed; list them in your dependency file.
+
+Example:
+You write a list: “Buy mozzarella, tomato sauce” (requirements.txt, package.json). You don’t assume the store already has them in the fridge.
+
+3. Config – Store in environment variables
+Rule: Configs like DB passwords, API keys should be outside code.
+
+Example:
+Don’t write the Wi-Fi password on your cafe’s wall menu (source code). Keep it in a locked drawer (env variables).
+
+4. Backing Services – Treat as attached resources
+Rule: Databases, caches, queues are just resources you can swap easily.
+
+Example:
+Today you use UberEats for deliveries, tomorrow Zomato — your kitchen doesn’t care, it just sends the order.
+
+5. Build, Release, Run – Separate stages
+Rule: Build → create the app; Release → add config; Run → start processes.
+
+Example:
+Bake cake batter (build), add frosting recipe based on customer order (release), serve the cake (run).
+
+6. Processes – Stateless and share-nothing
+Rule: Don’t store session or data in app memory; use external stores.
+
+Example:
+A food truck should not store ingredients in the truck overnight. Use a central kitchen (DB).
+
+7. Port Binding – Self-contained service
+Rule: App exposes itself over a port; doesn’t rely on external app servers.
+
+Example:
+Instead of asking to use your friend’s oven, bring your own portable oven to cook wherever you go.
+
+8. Concurrency – Scale out via processes
+Rule: Use multiple processes/threads to handle more load.
+
+Example:
+Add more chefs for more orders instead of asking one chef to cook faster.
+
+9. Disposability – Fast start and graceful shutdown
+Rule: Start fast, stop cleanly without breaking work.
+
+Example:
+A street food stall that can open in 5 minutes and pack up quickly when it rains.
+
+10. Dev/Prod Parity – Keep environments similar
+Rule: Dev, staging, prod should be as similar as possible.
+
+Example:
+Practice cricket on the same pitch type you’ll play the match on.
+
+11. Logs – Treat logs as event streams
+Rule: App writes logs to stdout/stderr; external tools handle storage.
+
+Example:
+You announce order numbers through a mic (stdout) and let the crowd (logging service) record it if they want.
+
+12. Admin Processes – Run one-off tasks in the same environment
+Rule: Run occasional scripts in the same context as the app.
+
+Example:
+You enter the same kitchen to do deep cleaning (DB migration) — you don’t build a separate kitchen for it.
